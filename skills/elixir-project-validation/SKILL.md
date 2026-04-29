@@ -14,10 +14,9 @@
 
 ## Workflow
 
-- Run `mix format --check-formatted` first to catch formatting drift.
-- Run `mix compile --warnings-as-errors` to surface compile issues and warnings that should block handoff.
-- Run `mix test --stale` for a fast signal when iterating, then run `mix test` before final handoff when practical.
-- If the project clearly documents an umbrella validation command, run it after the core checks instead of inventing a custom sequence.
+- If the project clearly documents a single validation command, prefer that command as the source of truth.
+- Otherwise start with `mix format --check-formatted` and `mix compile --warnings-as-errors`.
+- Run the narrowest relevant tests while iterating, then run `mix test` before final handoff when practical.
 - Add optional checks only when the dependency or tool is present in the project:
   - Credo
   - Sobelow
@@ -26,21 +25,20 @@
 
 ## Checklist
 
-- Core commands completed:
-  - `mix format --check-formatted`
-  - `mix compile --warnings-as-errors`
-  - `mix test --stale`
-  - `mix test`
+- Validation path chosen intentionally:
+  - the project’s documented command
+  - or the default mix sequence in this skill
+- Commands actually run are reported explicitly.
 - Optional checks chosen from installed project tools only.
 - Failures are reported with the exact command and the relevant file or module.
 - Validation scope matches the actual change size.
 
 ## Validation
 
-- Prefer this order for a full pass:
+- Prefer this default order when the project does not define its own command:
   - `mix format --check-formatted`
   - `mix compile --warnings-as-errors`
-  - `mix test --stale`
+  - narrow relevant tests while iterating
   - `mix test`
 - Run Credo only if configured in the project.
 - Run Sobelow only if configured in the project.

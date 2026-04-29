@@ -7,19 +7,19 @@ description: Broad testing rules for Elixir and Phoenix projects
 
 ## Scope
 
-- Apply these rules to ExUnit, ConnCase, LiveView, and Channel tests.
+- Apply these rules as the default baseline for Elixir and Phoenix tests.
+- Use the dedicated testing skill when choosing a test layer or designing new coverage.
 
 ## Do
 
 - Test observable behavior at the narrowest useful layer.
 - Preserve local test helpers, fixtures, factories, and case templates.
-- Cover the main success path and the meaningful failure or invalid path for changed behavior.
+- Cover the main success path and the most meaningful failure, invalid, or unauthorized path for changed behavior.
 - Prefer deterministic data, time handling, and assertions.
-- Use LiveView and Phoenix test helpers for structural interaction checks when available.
 
 ## Do not
 
 - Rewrite test infrastructure unless the task explicitly requires it.
 - Over-assert private implementation details that are free to change.
-- Rely on brittle string matching for UI structure when a helper can assert the behavior directly.
+- Rely on brittle string matching when a stronger behavior-level assertion is available.
 - Mark tests `async: true` when they touch shared state or unsafe global configuration.

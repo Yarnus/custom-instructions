@@ -7,15 +7,15 @@ description: Broad security rules for Elixir and Phoenix projects
 
 ## Scope
 
-- Apply these rules to code that accepts, stores, renders, redirects, or logs external input.
+- Apply these rules as the default baseline for code that accepts, stores, renders, redirects, or logs external input.
+- Use the dedicated security review skill when a task crosses a trust boundary or changes security-sensitive behavior.
 
 ## Do
 
 - Validate and normalize external input at the boundary where it enters the system.
-- Prefer parameterized queries, verified routes, allowlists, and secure comparisons.
-- Keep logs, telemetry, and error reporting free of secrets and sensitive user data.
-- Validate file type, size, and lifecycle on the server for uploads.
 - Keep authorization and permission checks on the server side.
+- Keep logs, telemetry, and error reporting free of secrets and sensitive user data.
+- Treat redirects, uploads, and rendered untrusted content as explicit trust boundaries.
 
 ## Do not
 
@@ -23,4 +23,4 @@ description: Broad security rules for Elixir and Phoenix projects
 - Interpolate values into SQL or `fragment()` strings.
 - Trust client-provided filenames, MIME types, paths, or redirect targets.
 - Render untrusted content with `raw/1` without sanitization.
-- Disable browser security protections casually to work around a local issue.
+- Leak secrets or tokens through logs, telemetry, or error reporting.
